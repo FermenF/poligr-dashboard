@@ -1,0 +1,49 @@
+<div class="m-32">
+    <div>
+        <h2>LISTADO DE PRODUCTOS</h2>
+    </div>
+    <div class="relative overflow-x-auto bg-neutral-primary shadow-xs rounded-base border border-default mt-5">
+        <table class="w-full text-sm text-left rtl:text-right text-body">
+            <thead class="text-sm text-body border-b border-default">
+                <tr>
+                    <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
+                        Id
+                    </th>
+                    <th scope="col" class="px-6 py-3 font-medium">
+                        Producto
+                    </th>
+                    <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
+                        Cantidad disponible
+                    </th>
+                    <th scope="col" class="px-6 py-3 font-medium">
+                        Precio
+                    </th>
+                    <th scope="col" class="px-6 py-3 font-medium">
+                        Porcentaje de impuestos
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (product of products; track product.id) {
+                    <tr class="border-b border-default">
+                        <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap bg-neutral-secondary-soft">
+                            {{ product.id }}
+                        </th>
+                        <td class="px-6 py-4">
+                            {{ product.name }}
+                        </td>
+                        <td class="px-6 py-4 bg-neutral-secondary-soft">
+                            {{ product.stock }}
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ product.price }}
+                        </td>
+                        <th>
+                            {{ product.taxes_percentage }}%
+                        </th>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

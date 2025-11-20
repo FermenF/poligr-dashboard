@@ -1,0 +1,137 @@
+<!-- Contenedor centrado en pantalla -->
+<div class="min-h-screen flex items-center justify-center p-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 place-items-center w-full max-w-7xl">
+        <article
+            class="bg-neutral-primary-soft w-full max-w-sm border border-default rounded-xl shadow-xs p-6 flex flex-col items-center text-center h-full">
+            <a [routerLink]="['/warehouses']" class="w-full">
+                <img src="/assets/images/warehouses.jpeg" alt="Descripción imagen"
+                    class="rounded-lg w-full h-40 object-cover" />
+            </a>
+            <div class="flex-1 flex flex-col items-center justify-center w-full py-4">
+                <a [routerLink]="['/warehouses']" class="w-full">
+                    <h3 class="text-2xl font-semibold tracking-tight text-heading leading-tight">Gestión módulo de bodega</h3>
+                </a>
+                <p class="mt-3 text-body text-sm">Módulo encargado de administrar inventarios, movimientos de productos, control de existencias y operaciones operativas de la bodega de forma precisa y centralizada.</p>
+            </div>
+            <a [routerLink]="['/warehouses']"
+                class="mt-4 inline-flex items-center justify-center w-full box-border border border-default-medium rounded-lg px-4 py-2.5 text-sm font-medium bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
+                Continuar
+                <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 12H5m14 0-4 4m4-4-4-4" />
+                </svg>
+            </a>
+        </article>
+        <article
+            class="bg-neutral-primary-soft w-full max-w-sm border border-default rounded-xl shadow-xs p-6 flex flex-col items-center text-center h-full">
+            <a [routerLink]="['/sales']" class="w-full">
+                <img src="/assets/images/ventas.png" alt="Descripción imagen"
+                    class="rounded-lg w-full h-40 object-cover" />
+            </a>
+            <div class="flex-1 flex flex-col items-center justify-center w-full py-4">
+                <a [routerLink]="['/sales']" class="w-full">
+                    <h3 class="text-2xl font-semibold tracking-tight text-heading leading-tight">Gestión módulo ventas</h3>
+                </a>
+                <p class="mt-3 text-body text-sm">Módulo orientado a administrar procesos de venta, clientes, pedidos y facturación, garantizando un flujo comercial ágil y controlado.</p>
+            </div>
+            <a [routerLink]="['/sales']"
+                class="mt-4 inline-flex items-center justify-center w-full box-border border border-default-medium rounded-lg px-4 py-2.5 text-sm font-medium bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
+                Continuar
+                <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 12H5m14 0-4 4m4-4-4-4" />
+                </svg>
+            </a>
+        </article>
+        <article
+            class="bg-neutral-primary-soft w-full max-w-sm border border-default rounded-xl shadow-xs p-6 flex flex-col items-center text-center h-full">
+            <a href="#" class="w-full">
+                <img src="/assets/images/rrhh.png" alt="Descripción imagen"
+                    class="rounded-lg w-full h-40 object-cover" />
+            </a>
+            <div class="flex-1 flex flex-col items-center justify-center w-full py-4">
+                <a href="#" class="w-full">
+                    <h3 class="text-2xl font-semibold tracking-tight text-heading leading-tight">Gestión módulo de recursos humanos</h3>
+                </a>
+                <p class="mt-3 text-body text-sm">Módulo enfocado en administrar empleados, contratos, permisos y autorizaciones, asegurando el control adecuado del personal y sus procesos internos.</p>
+            </div>
+            <a href="#"
+                class="mt-4 inline-flex items-center justify-center w-full box-border border border-default-medium rounded-lg px-4 py-2.5 text-sm font-medium bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
+                Continuar
+                <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 12H5m14 0-4 4m4-4-4-4" />
+                </svg>
+            </a>
+        </article>
+        <article
+            class="bg-neutral-primary-soft w-full max-w-sm border border-default rounded-xl shadow-xs p-6 flex flex-col items-center text-center h-full">
+            <a href="#" class="w-full">
+                <img src="/assets/images/proveedor.jpg" alt="Descripción imagen"
+                    class="rounded-lg w-full h-40 object-cover" />
+            </a>
+            <div class="flex-1 flex flex-col items-center justify-center w-full py-4">
+                <a href="#" class="w-full">
+                    <h3 class="text-2xl font-semibold tracking-tight text-heading leading-tight">Gestión módulo de proveedores</h3>
+                </a>
+                <p class="mt-3 text-body text-sm">Módulo encargado de administrar información de proveedores, evaluar su desempeño y gestionar órdenes de compra y suministros de manera eficiente.</p>
+            </div>
+            <a href="#"
+                class="mt-4 inline-flex items-center justify-center w-full box-border border border-default-medium rounded-lg px-4 py-2.5 text-sm font-medium bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
+                Continuar
+                <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 12H5m14 0-4 4m4-4-4-4" />
+                </svg>
+            </a>
+        </article>
+        <article
+            class="bg-neutral-primary-soft w-full max-w-sm border border-default rounded-xl shadow-xs p-6 flex flex-col items-center text-center h-full">
+            <a [routerLink]="['/deliveries']" class="w-full">
+                <img src="/assets/images/entrega.jpg" alt="Descripción imagen"
+                    class="rounded-lg w-full h-40 object-cover" />
+            </a>
+            <div class="flex-1 flex flex-col items-center justify-center w-full py-4">
+                <a [routerLink]="['/deliveries']" class="w-full">
+                    <h3 class="text-2xl font-semibold tracking-tight text-heading leading-tight">Gestión módulo de entregas</h3>
+                </a>
+                <p class="mt-3 text-body text-sm">Módulo responsable de coordinar y controlar las entregas de productos, asegurando tiempos adecuados, trazabilidad y cumplimiento en la distribución.</p>
+            </div>
+            <a [routerLink]="['/deliveries']"
+                class="mt-4 inline-flex items-center justify-center w-full box-border border border-default-medium rounded-lg px-4 py-2.5 text-sm font-medium bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
+                Continuar
+                <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 12H5m14 0-4 4m4-4-4-4" />
+                </svg>
+            </a>
+        </article>
+        <article
+            class="bg-neutral-primary-soft w-full max-w-sm border border-default rounded-xl shadow-xs p-6 flex flex-col items-center text-center h-full">
+            <a [routerLink]="['/customers']" class="w-full">
+                <img src="/assets/images/clientes.webp" alt="Descripción imagen"
+                    class="rounded-lg w-full h-40 object-cover" />
+            </a>
+            <div class="flex-1 flex flex-col items-center justify-center w-full py-4">
+                <a [routerLink]="['/customers']" class="w-full">
+                    <h3 class="text-2xl font-semibold tracking-tight text-heading leading-tight">Gestión módulo de clientes</h3>
+                </a>
+                <p class="mt-3 text-body text-sm">Módulo responsable de administrar la información de los clientes, incluyendo creación y seguimiento de datos</p>
+            </div>
+            <a [routerLink]="['/customers']"
+                class="mt-4 inline-flex items-center justify-center w-full box-border border border-default-medium rounded-lg px-4 py-2.5 text-sm font-medium bg-neutral-secondary-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
+                Continuar
+                <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 12H5m14 0-4 4m4-4-4-4" />
+                </svg>
+            </a>
+        </article>
+    </div>
+</div>

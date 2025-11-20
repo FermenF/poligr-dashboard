@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://ventas-al0w.onrender.com",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

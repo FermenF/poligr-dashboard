@@ -1,0 +1,300 @@
+<div class="m-32">
+    <div class="flex justify-between align-middle">
+        <h2>LISTADO DE VENTAS</h2>
+        <button
+            type="button"
+            (click)="openCreateModal()"
+            class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5">
+            Registrar Venta +
+        </button>
+    </div>
+
+    <div class="relative overflow-x-auto bg-neutral-primary shadow-xs rounded-base border border-default mt-5">
+        <table class="w-full text-sm text-left rtl:text-right text-body">
+            <thead class="text-sm text-body border-b border-default">
+                <tr>
+                    <th class="px-6 py-3 bg-neutral-secondary-soft font-medium">Id</th>
+                    <th class="px-6 py-3 font-medium">Id Vendedor</th>
+                    <th class="px-6 py-3 font-medium">Id Cliente</th>
+                    <th class="px-6 py-3 font-medium">Fecha</th>
+                    <th class="px-6 py-3 font-medium">Comentarios</th>
+                    <th class="px-6 py-3 font-medium">Estado entrega</th>
+                    <th class="px-6 py-3 font-medium">Fecha creación</th>
+                    <th class="px-6 py-3 font-medium">Total</th>
+                    <th class="px-6 py-3 font-medium">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (sale of sales; track sale.id) {
+                    <tr class="border-b border-default">
+                        <th class="px-6 py-4 font-medium text-heading whitespace-nowrap bg-neutral-secondary-soft">
+                            {{ sale.id }}
+                        </th>
+                        <td class="px-6 py-4">{{ sale.seller_id }}</td>
+                        <td class="px-6 py-4">{{ sale.customer_id }}</td>
+                        <td class="px-6 py-4">{{ sale.date }}</td>
+                        <td class="px-6 py-4">{{ sale.comments }}</td>
+                        <td class="px-6 py-4">{{ sale.delivery_status }}</td>
+                        <td class="px-6 py-4">{{ sale.created_at }}</td>
+                        <td class="px-6 py-4">{{ sale.total }}</td>
+
+                        <td class="px-6 py-4">
+                            <button
+                                class="inline-flex text-white bg-brand border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5"
+                                (click)="openDetailModal(sale.id)">
+                                Ver detalles
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @for (sale of sales; track sale.id) {
+        @if (openDetailModalId === sale.id) {
+            <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 overflow-y-auto">
+
+                <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+                    <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-6">
+
+                        <div class="flex items-center justify-between border-b border-default pb-4">
+                            <h3 class="text-lg font-medium text-heading">
+                                Productos de la venta #{{ sale.id }}
+                            </h3>
+
+                            <button type="button"
+                                (click)="closeDetailModal()"
+                                class="text-body hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 inline-flex justify-center items-center">
+                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 py-4">
+                            <p><span class="font-medium">Cliente:</span> {{ sale.customer_id }}</p>
+                            <p><span class="font-medium">Vendedor:</span> {{ sale.seller_id }}</p>
+                            <p><span class="font-medium">Total:</span> {{ sale.total }}</p>
+                            <p><span class="font-medium">Comentarios:</span> {{ sale.comments }}</p>
+                        </div>
+
+                        <div class="mt-6 overflow-x-auto border border-default rounded-base bg-neutral-secondary-soft">
+                            <table class="w-full text-sm text-left text-body">
+                                <thead class="bg-neutral-secondary-medium text-heading text-xs uppercase">
+                                    <tr>
+                                        <th class="px-4 py-2">ID</th>
+                                        <th class="px-4 py-2">Producto</th>
+                                        <th class="px-4 py-2">Cantidad</th>
+                                        <th class="px-4 py-2">Precio</th>
+                                        <th class="px-4 py-2">Impuestos</th>
+                                        <th class="px-4 py-2">Comentario</th>
+                                        <th class="px-4 py-2">Total ítem</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @for (item of sale.sale_items; track item.id) {
+                                        <tr class="border-b border-default">
+                                            <td class="px-4 py-2">{{ item.id }}</td>
+                                            <td class="px-4 py-2">{{ item.product_id }}</td>
+                                            <td class="px-4 py-2">{{ item.quantity }}</td>
+                                            <td class="px-4 py-2">{{ item.price }}</td>
+                                            <td class="px-4 py-2">{{ item.taxes_amount }}</td>
+                                            <td class="px-4 py-2">{{ item.comment }}</td>
+                                            <td class="px-4 py-2 font-medium text-heading">{{ item.total_item }}</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="flex justify-end gap-4 border-t border-default pt-4 mt-6">
+                            <button type="button"
+                                (click)="closeDetailModal()"
+                                class="text-body bg-neutral-secondary-medium border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading rounded-base text-sm px-4 py-2.5">
+                                Cerrar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        }
+    }
+
+    <div 
+        id="sale-medium-modal"
+        tabindex="-1"
+        class="fixed inset-0 z-50 w-full p-4 overflow-x-hidden overflow-y-auto h-[calc(100%-1rem)] max-h-full 
+        {{ showCreateModal ? 'flex' : 'hidden' }}
+        items-center justify-center bg-black/40">
+
+        <div class="relative w-full max-w-lg max-h-full">
+            <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+
+                <!-- ALERTA ÉXITO -->
+                @if (message && messageStatus === true) {
+                    <div id="alert-3" class="flex sm:items-center p-4 mb-4 text-sm text-fg-success-strong rounded-base bg-success-soft" role="alert">
+                        <svg class="w-4 h-4 shrink-0 mt-0.5 md:mt-0" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <div class="ms-2 text-sm">{{ message }}</div>
+                        <button type="button" data-dismiss-target="#alert-3"
+                            class="ms-auto rounded p-1.5 hover:bg-success-medium focus:ring-2 focus:ring-success-medium inline-flex items-center justify-center h-8 w-8">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    d="M6 18 17.94 6M18 18 6.06 6" />
+                            </svg>
+                        </button>
+                    </div>
+                }
+
+                <!-- ALERTA ERROR -->
+                @if (message && messageStatus === false) {
+                    <div id="alert-2" class="flex sm:items-center p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                        <svg class="w-4 h-4 shrink-0 mt-0.5 md:mt-0" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <div class="ms-2 text-sm">{{ message }}</div>
+                        <button type="button" data-dismiss-target="#alert-2"
+                            class="ms-auto rounded p-1.5 hover:bg-danger-medium focus:ring-2 focus:ring-danger-medium inline-flex items-center justify-center h-8 w-8">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    d="M6 18 17.94 6M18 18 6.06 6" />
+                            </svg>
+                        </button>
+                    </div>
+                }
+
+                <!-- HEADER -->
+                <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                    <h3 class="text-lg font-medium text-heading">Registrar venta</h3>
+                    <button type="button"
+                        (click)="closeCreateModal()"
+                        class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 inline-flex justify-center items-center">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                d="M6 18 17.94 6M18 18 6.06 6" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- BODY -->
+                <div class="space-y-4 md:space-y-6 py-4 md:py-6">
+                    <form [formGroup]="form" class="space-y-4">
+
+                        <!-- CLIENTE -->
+                        <div>
+                            <label class="block mb-2 text-sm font-medium text-heading">Selecciona un cliente</label>
+                            <select formControlName="customer_id"
+                                class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs">
+                                <option value="">Selecciona un cliente</option>
+                                @for (customer of customers; track customer.id) {
+                                    <option [value]="customer.id">
+                                        {{ customer.name }} - {{ customer.email }}
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- FECHA -->
+                        <div>
+                            <label class="block mb-2 text-sm font-medium text-heading">Fecha</label>
+                            <input type="date" formControlName="date"
+                                class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs">
+                        </div>
+
+                        <!-- COMENTARIO -->
+                        <div>
+                            <label class="block mb-2 text-sm font-medium text-heading">Comentario</label>
+                            <textarea rows="3" formControlName="comments"
+                                class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-sm rounded-base shadow-xs"
+                                placeholder="Escribe un comentario"></textarea>
+                        </div>
+
+                        <hr class="border-default">
+
+                        <!-- AGREGAR PRODUCTO -->
+                        <button type="button"
+                            (click)="addItem()"
+                            class="px-4 py-2 bg-brand text-white rounded-base shadow-xs hover:bg-brand-strong">
+                            Agregar producto
+                        </button>
+
+                        <div formArrayName="sale_items_attributes" class="space-y-4">
+                            @for (item of items.controls; let i = $index; track i) {
+                                <div [formGroupName]="i"
+                                    class="border border-default-medium rounded-base p-4 bg-neutral-secondary-medium shadow-xs">
+
+                                    <!-- PRODUCTO -->
+                                    <div class="mb-3">
+                                        <label class="block mb-1 text-sm font-medium text-heading">Producto</label>
+                                        <select formControlName="product_id"
+                                            class="block w-full px-3 py-2 bg-neutral-primary-soft border border-default-medium rounded-base text-sm shadow-xs">
+                                            <option value="">Selecciona un producto</option>
+                                            @for (p of products; track p.id) {
+                                                <option [value]="p.id">{{ p.name }}</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <!-- CANTIDAD -->
+                                    <div class="mb-3">
+                                        <label class="block mb-1 text-sm font-medium text-heading">Cantidad</label>
+                                        <input type="number" min="1" formControlName="quantity"
+                                            class="block w-full px-3 py-2 bg-neutral-primary-soft border border-default-medium rounded-base text-sm shadow-xs">
+                                    </div>
+
+                                    <!-- COMENTARIO ITEM -->
+                                    <div class="mb-3">
+                                        <label class="block mb-1 text-sm font-medium text-heading">Comentario</label>
+                                        <input type="text" formControlName="comment"
+                                            class="block w-full px-3 py-2 bg-neutral-primary-soft border border-default-medium rounded-base text-sm shadow-xs"
+                                            placeholder="Comentario opcional">
+                                    </div>
+
+                                    <!-- DESCUENTO -->
+                                    <div class="mb-3">
+                                        <label class="block mb-1 text-sm font-medium text-heading">Descuento</label>
+                                        <input type="number" min="0" formControlName="discount"
+                                            class="block w-full px-3 py-2 bg-neutral-primary-soft border border-default-medium rounded-base text-sm shadow-xs">
+                                    </div>
+
+                                    <button type="button"
+                                        class="text-red-500 text-sm hover:underline"
+                                        (click)="removeItem(i)">
+                                        Eliminar
+                                    </button>
+                                </div>
+                            }
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="flex items-center border-t border-default pt-4 md:pt-5 space-x-4">
+                    <button type="button"
+                        (click)="submit()"
+                        class="text-white bg-brand hover:bg-brand-strong border border-transparent rounded-base text-sm px-4 py-2.5 shadow-xs">
+                        Guardar venta
+                    </button>
+
+                    <button type="button"
+                        (click)="closeCreateModal()"
+                        class="text-body bg-neutral-secondary-medium border border-default-medium rounded-base text-sm px-4 py-2.5 shadow-xs hover:bg-neutral-tertiary hover:text-heading">
+                        Cancelar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
